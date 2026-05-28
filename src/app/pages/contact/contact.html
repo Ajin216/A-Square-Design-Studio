@@ -1,0 +1,173 @@
+<div class="relative min-h-screen bg-off-white text-charcoal pt-32 pb-24 overflow-hidden select-none">
+  <!-- Layout editorial grid lines -->
+  <div class="absolute inset-0 pointer-events-none opacity-5 flex justify-between px-6 md:px-12">
+    <div class="w-[1px] h-full bg-charcoal"></div>
+    <div class="hidden md:block w-[1px] h-full bg-charcoal"></div>
+    <div class="hidden md:block w-[1px] h-full bg-charcoal"></div>
+    <div class="w-[1px] h-full bg-charcoal"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    <!-- Header Section -->
+    <div class="flex flex-col space-y-6 mb-16">
+      <div class="flex items-center space-x-4">
+        <span class="w-12 h-[1px] bg-rust"></span>
+        <span class="font-display text-xs font-semibold tracking-[0.4em] text-rust uppercase">COORDINATE ENGAGEMENT</span>
+      </div>
+      <h1 class="font-display font-black text-4xl sm:text-6xl md:text-8xl leading-none tracking-tighter uppercase">
+        INITIATE FORM.
+      </h1>
+    </div>
+
+    <!-- Main Content: Two Columns -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+      <!-- Left Column: Form (Spans 7 columns) -->
+      <div class="lg:col-span-7 space-y-8">
+        
+        <!-- Submission Success Alert -->
+        <div *ngIf="isSubmitted()" 
+             class="brutalist-border border-rust bg-rust/10 p-6 text-charcoal flex items-center space-x-4 transition-all duration-500">
+          <span class="w-3 h-3 bg-rust rounded-full animate-ping"></span>
+          <p class="font-display text-xs font-bold tracking-widest uppercase">
+            COORDINATES TRANSMITTED. WE WILL ENGAGE WITHIN 24 HOURS.
+          </p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="space-y-12">
+          <!-- Name Input -->
+          <div class="relative flex flex-col space-y-2">
+            <label for="name" class="font-display text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase">
+              01 / FULL NAME
+            </label>
+            <input type="text" 
+                   id="name" 
+                   name="name" 
+                   required 
+                   [(ngModel)]="formData.name"
+                   #nameInput="ngModel"
+                   placeholder="Enter your name" 
+                   class="bg-transparent border-b border-charcoal/30 focus:border-rust text-charcoal py-4 font-sans text-sm md:text-base font-light placeholder:text-stone-300 focus:outline-none transition-colors duration-300" />
+            <div *ngIf="nameInput.invalid && nameInput.touched" class="text-rust font-display text-[9px] tracking-widest uppercase mt-1">
+              * NAME IS REQUIRED
+            </div>
+          </div>
+
+          <!-- Email Input -->
+          <div class="relative flex flex-col space-y-2">
+            <label for="email" class="font-display text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase">
+              02 / EMAIL COORDINATES
+            </label>
+            <input type="email" 
+                   id="email" 
+                   name="email" 
+                   required 
+                   email
+                   [(ngModel)]="formData.email"
+                   #emailInput="ngModel"
+                   placeholder="Enter your email address" 
+                   class="bg-transparent border-b border-charcoal/30 focus:border-rust text-charcoal py-4 font-sans text-sm md:text-base font-light placeholder:text-stone-300 focus:outline-none transition-colors duration-300" />
+            <div *ngIf="emailInput.invalid && emailInput.touched" class="text-rust font-display text-[9px] tracking-widest uppercase mt-1">
+              * PROVIDE VALID EMAIL ADDRESS
+            </div>
+          </div>
+
+          <!-- Project Details Input -->
+          <div class="relative flex flex-col space-y-2">
+            <label for="details" class="font-display text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase">
+              03 / PROJECT INTENTION & SCHEMATIC DETAILS
+            </label>
+            <textarea id="details" 
+                      name="details" 
+                      required 
+                      rows="5"
+                      [(ngModel)]="formData.details"
+                      #detailsInput="ngModel"
+                      placeholder="Describe the spatial scale, location, and vision of your project" 
+                      class="bg-transparent border-b border-charcoal/30 focus:border-rust text-charcoal py-4 font-sans text-sm md:text-base font-light placeholder:text-stone-300 focus:outline-none transition-colors duration-300 resize-none"></textarea>
+            <div *ngIf="detailsInput.invalid && detailsInput.touched" class="text-rust font-display text-[9px] tracking-widest uppercase mt-1">
+              * DETAILS REQUIRED
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-6">
+            <button type="submit" 
+                    [disabled]="contactForm.invalid"
+                    class="w-full sm:w-auto px-12 py-5 font-display text-xs font-bold tracking-[0.3em] uppercase transition-all duration-300 shadow-sm brutalist-border focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed"
+                    [ngClass]="contactForm.valid 
+                      ? 'bg-charcoal border-charcoal text-off-white hover:bg-transparent hover:text-charcoal' 
+                      : 'bg-stone-100 border-stone-200 text-stone-400'">
+              TRANSMIT REQUEST
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column: Coordinates & Map (Spans 5 columns) -->
+      <div class="lg:col-span-5 space-y-12 lg:pl-8">
+        <!-- Physical Coordinates -->
+        <div class="space-y-6">
+          <h3 class="font-display font-black text-xl uppercase tracking-wider text-charcoal">STUDIO COORDINATES</h3>
+          
+          <div class="space-y-6 font-sans text-sm font-light text-stone-600 leading-relaxed">
+            <div>
+              <h5 class="font-display text-[10px] font-bold tracking-widest text-rust uppercase mb-1">HQ ADDRESS</h5>
+              <p>104 Spatial Avenue, Suite 400<br>Design District, New York, NY 10013</p>
+            </div>
+
+            <div>
+              <h5 class="font-display text-[10px] font-bold tracking-widest text-rust uppercase mb-1">GENERAL INQUIRIES</h5>
+              <p>Email: hello&#64;asquarestudio.com<br>Phone: +1 212 555 0192</p>
+            </div>
+
+            <div>
+              <h5 class="font-display text-[10px] font-bold tracking-widest text-rust uppercase mb-1">ENGAGEMENT HOURS</h5>
+              <p>Monday — Friday<br>09:00 — 18:00 EST</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Styled Brutalist Map Graphic Placeholder -->
+        <div class="relative w-full aspect-[4/3] bg-charcoal border border-charcoal/20 overflow-hidden flex flex-col justify-between p-6 select-none shadow-inner">
+          <!-- Abstract structural blueprint grid overlay -->
+          <div class="absolute inset-0 pointer-events-none opacity-10 flex flex-wrap">
+            <!-- Blueprint grid pattern lines -->
+            <div class="w-full h-full border border-stone-100/20 grid grid-cols-6 grid-rows-6">
+              <div *ngFor="let item of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36]" class="border border-stone-100/10"></div>
+            </div>
+          </div>
+
+          <!-- Compass Rose / North arrow representation -->
+          <div class="relative z-10 flex items-center space-x-2 text-stone-400 font-display text-[9px] tracking-widest">
+            <span class="w-4 h-4 rounded-full border border-stone-400 flex items-center justify-center font-bold text-[7px]">N</span>
+            <span>GRID SYSTEM: NY_407</span>
+          </div>
+
+          <!-- Coordinates Crosshair -->
+          <div class="absolute top-[45%] left-[55%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+            <!-- Pulsing pointer -->
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rust opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-rust"></span>
+            </span>
+            <!-- Geometric bracket label -->
+            <div class="mt-2 bg-charcoal border border-stone-700/80 px-2 py-1 flex items-center gap-1.5 font-display text-[8px] tracking-widest text-off-white">
+              <span>A²_STUDIO</span>
+              <span class="text-stone-500 font-light">[40.7282° N, 74.0048° W]</span>
+            </div>
+          </div>
+
+          <!-- Stylized abstract shape (representing building massing block) -->
+          <div class="absolute bottom-16 right-16 w-24 h-12 border border-stone-700/40 bg-stone-900/40 transform rotate-12 pointer-events-none"></div>
+          <div class="absolute bottom-10 right-20 w-16 h-16 border border-stone-700/40 bg-stone-900/40 transform -rotate-12 pointer-events-none"></div>
+
+          <!-- Map Info Bar at Bottom -->
+          <div class="relative z-10 flex items-end justify-between font-display text-[8px] text-stone-500 tracking-widest uppercase">
+            <span>SCALE: 1:1250</span>
+            <span>MANHATTAN DESIGN DISTRICT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+<div class="relative min-h-screen bg-off-white text-charcoal pt-32 pb-24 overflow-hidden select-none">
+  <!-- Editorial background gridlines -->
+  <div class="absolute inset-0 pointer-events-none opacity-5 flex justify-between px-6 md:px-12">
+    <div class="w-[1px] h-full bg-charcoal"></div>
+    <div class="hidden md:block w-[1px] h-full bg-charcoal"></div>
+    <div class="hidden md:block w-[1px] h-full bg-charcoal"></div>
+    <div class="w-[1px] h-full bg-charcoal"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    <!-- Header Section -->
+    <div class="flex flex-col space-y-6 mb-16">
+      <div class="flex items-center space-x-4">
+        <span class="w-12 h-[1px] bg-rust"></span>
+        <span class="font-display text-xs font-semibold tracking-[0.4em] text-rust uppercase">SELECTED portfolio</span>
+      </div>
+      <h1 class="font-display font-black text-4xl sm:text-6xl md:text-8xl leading-none tracking-tighter uppercase">
+        THE PORTFOLIO.
+      </h1>
+    </div>
+
+    <!-- Category Filter Bar (Brutalist theme buttons) -->
+    <div class="flex flex-wrap items-center gap-4 mb-16 pb-6 border-b border-stone-light/60">
+      <button (click)="setCategory('all')" 
+              class="px-6 py-2.5 font-display text-xs font-bold tracking-widest uppercase transition-all duration-300 border focus:outline-none"
+              [ngClass]="selectedCategory() === 'all' 
+                ? 'bg-charcoal border-charcoal text-off-white' 
+                : 'border-stone-light hover:border-charcoal hover:bg-stone-100 text-charcoal'">
+        ALL PROJECTS
+      </button>
+      <button (click)="setCategory('architecture')" 
+              class="px-6 py-2.5 font-display text-xs font-bold tracking-widest uppercase transition-all duration-300 border focus:outline-none"
+              [ngClass]="selectedCategory() === 'architecture' 
+                ? 'bg-charcoal border-charcoal text-off-white' 
+                : 'border-stone-light hover:border-charcoal hover:bg-stone-100 text-charcoal'">
+        01 / ARCHITECTURE
+      </button>
+      <button (click)="setCategory('interior')" 
+              class="px-6 py-2.5 font-display text-xs font-bold tracking-widest uppercase transition-all duration-300 border focus:outline-none"
+              [ngClass]="selectedCategory() === 'interior' 
+                ? 'bg-charcoal border-charcoal text-off-white' 
+                : 'border-stone-light hover:border-charcoal hover:bg-stone-100 text-charcoal'">
+        02 / INTERIORS
+      </button>
+    </div>
+
+    <!-- Asymmetrical Grid Portfolio -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start transition-all duration-500">
+      <div *ngFor="let item of filteredItems()" 
+           [class]="item.gridClasses + ' flex flex-col group transition-all duration-500'">
+        
+        <!-- Image Card Container -->
+        <div class="relative w-full overflow-hidden brutalist-border border-stone-200 bg-stone-100"
+             [class]="item.aspectClass">
+          <img [src]="item.imageUrl" 
+               [alt]="item.title" 
+               class="w-full h-full object-cover transition-all duration-[800ms] ease-out group-hover:scale-105" />
+          
+          <!-- Category Indicator on top-left -->
+          <div class="absolute top-4 left-4 bg-charcoal text-off-white font-display text-[9px] tracking-widest uppercase px-3.5 py-1 z-10">
+            {{ item.category }}
+          </div>
+        </div>
+
+        <!-- Description metadata -->
+        <div class="mt-5 flex justify-between items-start">
+          <div class="space-y-1">
+            <h3 class="font-display font-bold text-base md:text-lg tracking-wide uppercase group-hover:text-rust transition-colors duration-300">
+              {{ item.title }}
+            </h3>
+            <p class="font-sans text-stone-500 text-xs tracking-widest uppercase font-light">
+              {{ item.location }}
+            </p>
+          </div>
+          <div class="font-display text-xs font-semibold text-stone-400">
+            {{ item.year }}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
